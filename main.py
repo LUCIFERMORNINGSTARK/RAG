@@ -891,15 +891,13 @@ with tab3:
         st.header("Knowledge Graph Visualization")
         st.markdown("Interactive visualization of document structure")
         
-        col1, col2 = st.columns([3, 1])
-        with col1:
-            max_nodes = st.slider("Max Nodes", 20, 200, 100, 10)
-        with col2:
-            if st.button("🔄 Refresh"):
-                st.rerun()
-        
+        if st.button("🔄 Refresh"): 
+            st.rerun()
+
         with st.spinner("Creating visualization..."):
-            fig = st.session_state.rag_system.visualize_graph_plotly(max_nodes)
+        # Show the entire graph without limiting nodes
+            fig = st.session_state.rag_system.visualize_graph_plotly(max_nodes=st.session_state.rag_system.graph.number_of_nodes())
+
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
                 st.info("💡 **Legend:** Colors = entity types. Hover for details.")
